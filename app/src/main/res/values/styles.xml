@@ -1,0 +1,25 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">#FF2D4A</item>
+        <item name="android:colorControlActivated">#FF2D4A</item>
+        <item name="android:colorControlNormal">#76666D</item>
+        <item name="android:colorEdgeEffect">#FF2D4A</item>
+        <item name="android:textColorHighlight">#55FF2D4A</item>
+        <item name="android:statusBarColor">#050506</item>
+        <item name="android:navigationBarColor">#050506</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@drawable/bg_app</item>
+        <item name="android:alertDialogTheme">@style/XctDialog</item>
+    </style>
+
+    
+    <style name="XctDialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:textColorPrimary">#F6F2F3</item>
+        <item name="android:textColorSecondary">#B3A5AB</item>
+        <item name="android:colorAccent">#FF2D4A</item>
+        <item name="android:windowMinWidthMajor">85%</item>
+        <item name="android:windowMinWidthMinor">85%</item>
+    </style>
+</resources>
