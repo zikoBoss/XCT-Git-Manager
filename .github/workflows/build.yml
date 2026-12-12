@@ -1,0 +1,55 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon
+      - name: Rename APK
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/XCT-Git-Manager-${GITHUB_REF_NAME}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: XCT-Git-Manager-debug
+          path: dist/*.apk
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: XCT Git Manager ${{ github.ref_name }}
+          body: |
+            ## XCT Git Manager ${{ github.ref_name }}
+
+            Android app for managing GitHub repositories and uploading large
+            XCT Patch packages directly from your phone to private GitHub
+            Releases.
+
+            ### Highlights
+            - Direct large-file Release asset upload, up to 500 MB
+            - Upload progress, cancellation, and SHA-256 calculation
+            - Copy the direct asset link for the XCT Patch bot
+            - Whole-project folder upload in one commit
+            - Repository browsing and management
+            - Token encrypted with the Android Keystore
+
+            Download the APK below and install it on Android.
+          files: dist/*.apk
