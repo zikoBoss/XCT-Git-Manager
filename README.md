@@ -1,4 +1,17 @@
-# XCT Git Manager
+<div align="center">
+
+# 📱 XCT Git Manager
+
+**Manage GitHub from your phone — publish large XCT Patch packages directly to GitHub Releases.**
+
+![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
+[![Telegram](https://img.shields.io/badge/Telegram-XCT%20Team-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XcT_v_TeaM)
+
+</div>
+
+---
 
 **Manage GitHub from your phone. Publish large XCT Patch packages directly to
 private GitHub Releases — without a computer, without the GitHub website, and
